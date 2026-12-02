@@ -582,34 +582,103 @@ async function buildCareerRoadmap(studentProfile) {
         });
     }
 
-    // 14. Carousel Setup
-    function setupSlider(containerId, prevId, nextId) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        const slides = container.querySelectorAll('.slide');
-        const dots = container.querySelectorAll('.dot');
-        let current = 0;
+    // 14. 3D Coverflow Gallery Setup (Coverflow mechanics + hover-only caption on hovered image)
+    function setupCoverflow(stageId, trackId, prevId, nextId) {
+        const stage = document.getElementById(stageId);
+        const track = document.getElementById(trackId);
+        if (!stage || !track) return;
 
-        function showSlide(index) {
-            slides.forEach((s, i) => s.classList.toggle('active', i === index));
-            dots.forEach((d, i) => d.classList.toggle('active', i === index));
-            current = index;
+        const items = Array.from(track.querySelectorAll('.coverflow-item'));
+        const dots = Array.from(stage.querySelectorAll('.dot'));
+        const n = items.length;
+        if (n === 0) return;
+
+        const scaleStep = 0.16;
+        const maxVisible = 2;
+        const depth = 220;
+        const tilt = 12;
+        const sideTilt = 7;
+        const isMobile = window.innerWidth <= 768;
+        const gap = isMobile ? 11.5 : 19.5;
+        let current = 0;
+        let locked = false;
+
+        function layoutCoverflow(activeIndex) {
+            current = ((activeIndex % n) + n) % n;
+
+            items.forEach((item, i) => {
+                let rel = i - current;
+                if (rel > n / 2) rel -= n;
+                if (rel < -n / 2) rel += n;
+
+                const ax = Math.abs(rel);
+                const visible = ax <= maxVisible;
+                const isActive = rel === 0;
+                const sc = Math.max(0.55, 1 - ax * scaleStep);
+                const tx = rel * (gap * 14);
+                const tz = -ax * depth;
+                const ry = -rel * tilt;
+                const rz = rel * sideTilt;
+
+                item.classList.toggle('active', isActive);
+                item.setAttribute('aria-hidden', String(!visible));
+                item.style.opacity = visible ? (isActive ? '1' : '0.68') : '0';
+                item.style.zIndex = String(20 - ax * 5);
+                item.style.pointerEvents = visible ? 'auto' : 'none';
+                item.style.transform = `translate(-50%, -50%) translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${sc})`;
+            });
+
+            dots.forEach((d, idx) => d.classList.toggle('active', idx === current));
         }
 
-        document.getElementById(nextId)?.addEventListener('click', (e) => { e.stopPropagation(); showSlide((current + 1) % slides.length); });
-        document.getElementById(prevId)?.addEventListener('click', (e) => { e.stopPropagation(); showSlide((current - 1 + slides.length) % slides.length); });
-        
-        dots.forEach(dot => {
-            dot.addEventListener('click', (e) => {
+        function goTo(targetIndex) {
+            if (locked) return;
+            locked = true;
+            layoutCoverflow(targetIndex);
+            window.setTimeout(() => { locked = false; }, 350);
+        }
+
+        items.forEach((item, i) => {
+            item.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const idx = parseInt(dot.getAttribute('data-slide'));
-                if (!isNaN(idx)) showSlide(idx);
+                if (i === current) {
+                    goTo(current + 1);
+                } else {
+                    goTo(i);
+                }
             });
         });
 
-        showSlide(0);
+        document.getElementById(nextId)?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goTo(current + 1);
+        });
+
+        document.getElementById(prevId)?.addEventListener('click', (e) => {
+            e.stopPropagation();
+            goTo(current - 1);
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(dot.getAttribute('data-slide'), 10);
+                if (!isNaN(idx)) goTo(idx);
+            });
+        });
+
+        stage.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                e.preventDefault();
+                goTo(current + 1);
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                goTo(current - 1);
+            }
+        });
+
+        layoutCoverflow(0);
     }
 
-    setupSlider('awardSlider', 'sliderPrev', 'sliderNext');
-    setupSlider('aouSlider', 'aouPrev', 'aouNext');
+    setupCoverflow('awardsCoverflowStage', 'awardsCoverflowTrack', 'awardCoverflowPrev', 'awardCoverflowNext');
 });

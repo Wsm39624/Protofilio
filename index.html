@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Fira+Code:wght@400;500&family=Poppins:wght@400;500;600;700&family=Sora:wght@600;700;800;900&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -448,78 +448,91 @@
         </div>
     </section>  
 
-    <!-- Awards Section (Rising Golden Stardust) -->
+    <!-- Awards Section (3D Coverflow Gallery + Rising Golden Stardust) -->
     <section id="awards" class="section">
         <div class="section-bg-layer" id="awards-particles-bg"></div>
         <h2 data-i18n="awardsTitle" class="section-title reveal-from-left">Awards & Honors</h2>
-        <div class="awards-grid">
-            
-            <!-- Award 1 -->
-            <article class="award-card reveal-from-left">
-                <div class="award-icon">🏆</div>
-                <h3 data-i18n="awardTitle">1st Place Winner — Kuwait AI Hackathon</h3>
-                <p data-i18n="awardDesc">Achieved 1st place across all participating teams from the Gulf Cooperation Council (GCC) countries (10/2025).</p>
-                
-                <div class="award-slider-container" id="awardSlider">
-                    <button class="slider-btn slider-btn-prev" id="sliderPrev" aria-label="Previous Image">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    
-                    <div class="slider-wrapper">
-                        <div class="slide active">
-                            <img src="AIX pic1.png" alt="Kuwait AI Hackathon Award Recognition" loading="lazy">
-                        </div>
-                        <div class="slide">
-                            <img src="AiX pic2.png" alt="Kuwait AI Hackathon Prize Ceremony" loading="lazy">
+
+        <!-- Clean Top Highlights (No enclosing boxes) -->
+        <div class="awards-top-highlights reveal-from-left">
+            <div class="award-highlight-item">
+                <span class="award-highlight-icon">🏆</span>
+                <div class="award-highlight-copy">
+                    <h3 data-i18n="awardTitle">1st Place Winner — Kuwait AI Hackathon</h3>
+                    <p data-i18n="awardDesc">Achieved 1st place across all participating teams from the Gulf Cooperation Council (GCC) countries (10/2025).</p>
+                </div>
+            </div>
+
+            <div class="award-highlight-item">
+                <span class="award-highlight-icon">🌟</span>
+                <div class="award-highlight-copy">
+                    <h3 data-i18n="aouChampTitle">Featured in AOU Champions 2026</h3>
+                    <p data-i18n="aouChampDesc">Featured in the 3rd Edition publication of Arab Open University Champions, celebrating leading achievements in AI & Innovation across KSA and GCC.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centered 3D Coverflow Gallery (Left / Right navigation + Hover caption on photo) -->
+        <div class="award-coverflow-stage award-coverflow-hero reveal-from-bottom" id="awardsCoverflowStage" tabindex="0" role="group" aria-roledescription="carousel">
+            <button type="button" class="slider-btn slider-btn-prev" id="awardCoverflowPrev" aria-label="Previous Image">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="coverflow-viewport">
+                <div class="coverflow-track" id="awardsCoverflowTrack">
+                    <div class="coverflow-item" data-index="0">
+                        <img src="AIX pic1.png" alt="Kuwait AI Hackathon Award Recognition" loading="lazy" draggable="false">
+                        <div class="coverflow-hover-caption">
+                            <span class="coverflow-hover-badge">🏆 Kuwait AI Hackathon</span>
+                            <span class="coverflow-hover-text" data-i18n="awardTitle">1st Place Winner — Kuwait AI Hackathon</span>
                         </div>
                     </div>
 
-                    <button class="slider-btn slider-btn-next" id="sliderNext" aria-label="Next Image">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
+                    <div class="coverflow-item" data-index="1">
+                        <img src="AiX pic2.png" alt="Kuwait AI Hackathon Prize Ceremony" loading="lazy" draggable="false">
+                        <div class="coverflow-hover-caption">
+                            <span class="coverflow-hover-badge">🏆 Kuwait AI Hackathon</span>
+                            <span class="coverflow-hover-text" data-i18n="awardTitle">1st Place Winner — Kuwait AI Hackathon</span>
+                        </div>
+                    </div>
 
-                    <div class="slider-dots" id="sliderDots">
-                        <span class="dot active" data-slide="0"></span>
-                        <span class="dot" data-slide="1"></span>
+                    <div class="coverflow-item" data-index="2">
+                        <img src="AOU Champions 2026 Cover.png" alt="AOU Champions 2026 Cover" loading="lazy" draggable="false">
+                        <div class="coverflow-hover-caption">
+                            <span class="coverflow-hover-badge">🌟 AOU Champions 2026</span>
+                            <span class="coverflow-hover-text" data-i18n="aouChampTitle">Featured in AOU Champions 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="coverflow-item" data-index="3">
+                        <img src="AOU Champions 2026 Darbak.png" alt="Darbak Wins First Place Article" loading="lazy" draggable="false">
+                        <div class="coverflow-hover-caption">
+                            <span class="coverflow-hover-badge">🌟 AOU Champions 2026</span>
+                            <span class="coverflow-hover-text" data-i18n="aouChampTitle">Featured in AOU Champions 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="coverflow-item" data-index="4">
+                        <img src="AOU Champions 2026 Monsha'at.png" alt="Monsha'at Entrepreneurship Bootcamp Article" loading="lazy" draggable="false">
+                        <div class="coverflow-hover-caption">
+                            <span class="coverflow-hover-badge">🌟 AOU Champions 2026</span>
+                            <span class="coverflow-hover-text" data-i18n="aouChampTitle">Featured in AOU Champions 2026</span>
+                        </div>
                     </div>
                 </div>
-            </article>
+            </div>
 
-            <!-- Award 2 -->
-            <article class="award-card reveal-from-left" style="transition-delay: 0.15s;">
-                <div class="award-icon">🌟</div>
-                <h3 data-i18n="aouChampTitle">Featured in AOU Champions 2026</h3>
-                <p data-i18n="aouChampDesc">Featured in the 3rd Edition publication of Arab Open University Champions, celebrating leading achievements in AI & Innovation across KSA and GCC.</p>
-                
-                <div class="award-slider-container" id="aouSlider">
-                    <button class="slider-btn slider-btn-prev" id="aouPrev" aria-label="Previous Image">
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                    
-                    <div class="slider-wrapper">
-                        <div class="slide active">
-                            <img src="AOU Champions 2026 Cover.png" alt="AOU Champions 2026 Cover" loading="lazy">
-                        </div>
-                        <div class="slide">
-                            <img src="AOU Champions 2026 Darbak.png" alt="Darbak Wins First Place Article" loading="lazy">
-                        </div>
-                        <div class="slide">
-                            <img src="AOU Champions 2026 Monsha'at.png" alt="Monsha'at Entrepreneurship Bootcamp Article" loading="lazy">
-                        </div>
-                    </div>
+            <button type="button" class="slider-btn slider-btn-next" id="awardCoverflowNext" aria-label="Next Image">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
 
-                    <button class="slider-btn slider-btn-next" id="aouNext" aria-label="Next Image">
-                        <i class="fa-solid fa-chevron-right"></i>
-                    </button>
-
-                    <div class="slider-dots" id="aouDots">
-                        <span class="dot active" data-slide="0"></span>
-                        <span class="dot" data-slide="1"></span>
-                        <span class="dot" data-slide="2"></span>
-                    </div>
-                </div>
-            </article>
-
+            <div class="slider-dots" id="awardCoverflowDots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+                <span class="dot" data-slide="2"></span>
+                <span class="dot" data-slide="3"></span>
+                <span class="dot" data-slide="4"></span>
+            </div>
         </div>
     </section>
 
@@ -687,6 +700,6 @@
         <img id="cert-lightbox-img" src="" alt="Certificate preview">
     </div>
 
-    <script src="script.js?v=3"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>

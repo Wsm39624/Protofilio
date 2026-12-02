@@ -957,52 +957,185 @@ html[dir="rtl"] .card-overlay-title { align-items: flex-end; }
     100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
 }
 
-.awards-grid { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 2rem; max-width: 1100px; margin: 0 auto; }
-.award-card {
-    background-color: var(--card-slate-bg); border: 1px solid var(--warm-amber-dim);
-    border-radius: 18px; padding: 2.2rem; text-align: center;
-    transition: all 0.3s ease;
+.awards-top-highlights {
+    position: relative;
+    z-index: 2;
+    max-width: 1050px;
+    margin: 0 auto 2.4rem auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    text-align: left;
 }
 
-.award-card:hover {
+html[dir="rtl"] .awards-top-highlights {
+    text-align: right;
+}
+
+.award-highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.95rem;
+    padding: 0.25rem 0;
+}
+
+.award-highlight-icon {
+    font-size: 1.75rem;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.award-highlight-copy h3 {
+    color: var(--warm-amber);
+    margin: 0 0 0.35rem 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+}
+
+.award-highlight-copy p {
+    color: var(--text-slate);
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.award-coverflow-stage.award-coverflow-hero {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 980px;
+    height: 440px;
+    margin: 0 auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1600px;
+    outline: none;
+}
+
+.coverflow-viewport {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform-style: preserve-3d;
+}
+
+.coverflow-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+}
+
+.coverflow-item {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 380px;
+    max-width: 72vw;
+    height: 360px;
+    border-radius: 22px;
+    overflow: hidden;
+    background-color: var(--card-slate-bg);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.72);
+    transform-style: preserve-3d;
+    transform-origin: center center;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    user-select: none;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.coverflow-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    pointer-events: none;
+}
+
+.coverflow-hover-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 1.25rem 1.35rem;
+    background: linear-gradient(180deg, rgba(3, 7, 18, 0.04) 38%, rgba(3, 7, 18, 0.94) 100%);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    pointer-events: none;
+    text-align: left;
+}
+
+html[dir="rtl"] .coverflow-hover-caption {
+    align-items: flex-end;
+    text-align: right;
+}
+
+.coverflow-item:hover .coverflow-hover-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.coverflow-item:hover {
     border-color: var(--warm-amber);
-    box-shadow: 0 0 25px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 24px 52px rgba(0, 0, 0, 0.85), 0 0 26px rgba(245, 158, 11, 0.38);
 }
 
-.award-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
-.award-card h3 { color: var(--warm-amber); margin: 0 0 0.7rem 0; font-size: 1.15rem; }
-
-.award-slider-container {
-    position: relative; width: 100%; margin-top: 1.2rem; border-radius: 14px; overflow: hidden; height: 330px; background-color: #0b1120;
+.coverflow-hover-badge {
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    color: var(--warm-amber);
+    border: 1px solid rgba(245, 158, 11, 0.5);
 }
 
-.slider-wrapper { position: relative; width: 100%; height: 100%; }
-.slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 0.6s ease; display: flex; align-items: center; justify-content: center; }
-.slide.active { opacity: 1; visibility: visible; }
-.slide img { width: 100%; height: 100%; object-fit: contain; }
+.coverflow-hover-text {
+    font-size: 0.96rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text-white);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+}
 
 .slider-btn {
     position: absolute; top: 50%; transform: translateY(-50%);
-    background: rgba(3, 7, 18, 0.8); color: var(--text-white);
-    border: 1px solid var(--warm-amber-dim); width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; z-index: 10;
+    background: rgba(17, 24, 39, 0.88); color: var(--text-white);
+    border: 1px solid rgba(255, 255, 255, 0.16); width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; z-index: 30;
     transition: all 0.3s ease;
 }
 
 .slider-btn:hover {
     border-color: var(--warm-amber);
-    box-shadow: 0 0 15px var(--warm-amber);
+    box-shadow: 0 0 16px var(--warm-amber);
     color: var(--warm-amber);
 }
 
-.slider-btn-prev { left: 12px; }
-.slider-btn-next { right: 12px; }
-html[dir="rtl"] .slider-btn-prev { left: auto; right: 12px; }
-html[dir="rtl"] .slider-btn-next { right: auto; left: 12px; }
+.slider-btn-prev { left: 10px; }
+.slider-btn-next { right: 10px; }
+html[dir="rtl"] .slider-btn-prev { left: auto; right: 10px; }
+html[dir="rtl"] .slider-btn-next { right: auto; left: 10px; }
 
-.slider-dots { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
-.slider-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.35); cursor: pointer; transition: all 0.3s ease; }
-.slider-dots .dot.active { background: var(--warm-amber); box-shadow: 0 0 10px var(--warm-amber); }
+.slider-dots { position: absolute; bottom: -6px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 30; }
+.slider-dots .dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, 0.32); cursor: pointer; transition: all 0.3s ease; }
+.slider-dots .dot.active { background: var(--warm-amber); box-shadow: 0 0 10px var(--warm-amber); transform: scale(1.15); }
 
 /* ==========================================================
    7. Certificates Section: Rotating Seal Rings
@@ -1279,7 +1412,7 @@ html[dir="rtl"] .plane-flying {
     .hero-bg-text { font-size: clamp(4.2rem, 18vw, 6.5rem); }
     .hero-portrait-wrapper { height: 350px; }
     .hero-cutout-img { transform: scale(1.12); }
-    .projects-container, .form-row, .certs-grid, .awards-grid { grid-template-columns: 1fr; }
+    .projects-container, .form-row, .certs-grid, .awards-top-highlights { grid-template-columns: 1fr; }
     .skills-ticker-wrapper {
         padding: 1rem 0;
         mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
@@ -1307,4 +1440,15 @@ html[dir="rtl"] .plane-flying {
     .track-seq-1 .ticker-content { animation: scrollLeft 35s linear infinite; }
     .track-seq-2 .ticker-content { animation: scrollRight 35s linear infinite; }
     .track-seq-3 .ticker-content { animation: scrollLeft 35s linear infinite; }
+}
+
+@media (max-width: 768px) {
+    .award-coverflow-stage.award-coverflow-hero {
+        height: 340px;
+    }
+    .coverflow-item {
+        width: 265px;
+        height: 265px;
+        border-radius: 18px;
+    }
 }
